@@ -188,6 +188,9 @@ const LandingPackages: React.FC<LandingPackagesProps> = ({ highlightedPackageInd
   const navigate = useNavigate();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [packages, setPackages] = useState(defaultPackages);
+  // Price-test launch sale: normal price per package key, struck above the
+  // test price, plus the end-date label. Null when no sale is running.
+  const [sale, setSale] = useState<{ ends: string; was: Record<string, number> } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -195,6 +198,10 @@ const LandingPackages: React.FC<LandingPackagesProps> = ({ highlightedPackageInd
       .then((res) => {
         if (cancelled || !res.data?.length) return;
         const overrides = new Map(res.data.map((p) => [p.key, p]));
+        const onSale = res.data.filter((p) => p.launchSale && p.compareAtPrice);
+        setSale(onSale.length
+          ? { ends: onSale[0].launchSaleEnds || '', was: Object.fromEntries(onSale.map((p) => [p.key, p.compareAtPrice as number])) }
+          : null);
         setPackages(defaultPackages.map((pkg) => {
           const o = overrides.get(pkg.key);
           if (!o) return pkg;
@@ -258,6 +265,13 @@ const LandingPackages: React.FC<LandingPackagesProps> = ({ highlightedPackageInd
                         >
                             בחרו את הדרך המושלמת לחבר את הרגעים המיוחדים
                         </p>
+                        {sale && (
+            <div style={{ display: 'flex', justifyContent: 'center', margin: '18px 0 0' }}>
+              <span style={{ display: 'inline-block', fontFamily: "'Assistant',sans-serif", fontSize: '20px', fontWeight: 800, color: '#6b4e00', background: '#FFF1BF', border: '1px solid #F5D46B', borderRadius: '999px', padding: '6px 18px' }}>
+                מחיר השקה · עד {sale.ends}
+              </span>
+            </div>
+          )}
                     </div>
 
                     <div
@@ -581,6 +595,17 @@ const LandingPackages: React.FC<LandingPackagesProps> = ({ highlightedPackageInd
                                             willChange: 'transform'
                                         }}
                                       >
+                                          {sale?.was[pkg.key] && (
+                                            <span
+                                              className="absolute left-0 right-0 text-center"
+                                              style={{ top: '-0.62em', fontSize: '0.42em', lineHeight: 1 }}
+                                            >
+                                              <span className="relative inline-block" style={{ color: 'rgba(255,255,255,0.75)' }}>
+                                                ₪{sale.was[pkg.key]}
+                                                <span style={{ position: 'absolute', left: '-4px', right: '-4px', top: '48%', height: '3px', background: '#e0483d', transform: 'rotate(-11deg)', borderRadius: '2px' }} />
+                                              </span>
+                                            </span>
+                                          )}
                                           <span
                                               className="inline-block origin-center"
                                               style={{ transform: `scale(${cfg.priceScaleX}, ${cfg.priceScaleY})` }}

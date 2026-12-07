@@ -51,6 +51,7 @@ interface RawPackage {
   /** null until /api/packages answers — never a hardcoded guess. */
   price: number | null;
   compareAtPrice?: number;
+  launchSale?: boolean;
   recommended: boolean;
   gradient: string;
   ringColor: string;
@@ -122,6 +123,9 @@ export const Packages: React.FC<PackagesProps> = ({ highlightedPackageIndex, ani
   void animatingPackageIndex;
   void isHoverDisabled;
 
+  // Price-test launch sale: end-date label for the tag above the table.
+  const [saleEnds, setSaleEnds] = useState<string | null>(null);
+
   // Override display name / english title / price from the admin-managed packages.
   useEffect(() => {
     let cancelled = false;
@@ -129,11 +133,13 @@ export const Packages: React.FC<PackagesProps> = ({ highlightedPackageIndex, ani
       .then((res) => {
         if (cancelled || !res.data?.length) return;
         const overrides = new Map(res.data.map((p) => [p.key, p]));
+        const onSale = res.data.find((p) => p.launchSale && p.compareAtPrice);
+        setSaleEnds(onSale ? onSale.launchSaleEnds || '' : null);
         setPkgData(RAW_PACKAGES.map((pkg) => {
           const o = overrides.get(pkg.backendKey);
           if (!o) return pkg;
           // Strip a leading "The " so e.g. "The Morning After" reads "Morning After".
-          return { ...pkg, name: o.title, englishName: o.englishTitle.replace(/^The\s+/i, ''), price: o.price, compareAtPrice: o.compareAtPrice ?? 0 };
+          return { ...pkg, name: o.title, englishName: o.englishTitle.replace(/^The\s+/i, ''), price: o.price, compareAtPrice: o.compareAtPrice ?? 0, launchSale: !!o.launchSale };
         }));
       })
       .catch(() => {});
@@ -291,6 +297,14 @@ export const Packages: React.FC<PackagesProps> = ({ highlightedPackageIndex, ani
             </div>
           </div>
 
+          {saleEnds !== null && (
+            <div style={{ display: 'flex', justifyContent: 'center', margin: '2px 0 6px' }}>
+              <span style={{ display: 'inline-block', fontFamily: "'Assistant',sans-serif", fontSize: '14px', fontWeight: 800, color: '#6b4e00', background: '#FFF1BF', border: '1px solid #F5D46B', borderRadius: '999px', padding: '4px 14px' }}>
+                מחיר השקה · עד {saleEnds}
+              </span>
+            </div>
+          )}
+
           <div style={{ padding: '10px 0 4px' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1.1fr minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)', columnGap: '6px', rowGap: 0 }}>
 
@@ -387,7 +401,13 @@ export const Packages: React.FC<PackagesProps> = ({ highlightedPackageIndex, ani
                     </div>
                   ) : (
                     <div style={pkg.priceNoteStyle}>
-                      <div style={pkg.priceStyle}>
+                      {pkg.launchSale && pkg.compareAtPrice ? (
+                        <span style={pkg.strikeStyle}>
+                          ₪{formatPrice(pkg.compareAtPrice)}
+                          <span style={pkg.diagonalLineStyle} />
+                        </span>
+                      ) : null}
+                      <div style={{ ...pkg.priceStyle, marginTop: pkg.launchSale ? '2px' : undefined }}>
                         {pkg.price === null ? ' ' : `₪${formatPrice(pkg.price)}`}
                       </div>
                     </div>
