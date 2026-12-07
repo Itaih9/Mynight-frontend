@@ -4,6 +4,7 @@ import { ROUTES } from '@/config/routes';
 import { Image as ImageIcon, Send, CheckCircle2, Square, Heart, Smartphone, Sparkles, Users, Search, Camera, Info, X } from 'lucide-react';
 import { GuaranteeHighlightEffect } from '@/components/mobile-landing/utils/GuaranteeHighlightEffect';
 import { packagesApi } from '@/services/api';
+import { getPriceArm } from '@/lib/priceTest';
 
 const GuaranteeText = () => {
   const textRef = useRef<HTMLSpanElement>(null);
@@ -190,7 +191,7 @@ const LandingPackages: React.FC<LandingPackagesProps> = ({ highlightedPackageInd
 
   useEffect(() => {
     let cancelled = false;
-    packagesApi.getPublic()
+    packagesApi.getPublic(getPriceArm())
       .then((res) => {
         if (cancelled || !res.data?.length) return;
         const overrides = new Map(res.data.map((p) => [p.key, p]));

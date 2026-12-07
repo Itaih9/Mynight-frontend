@@ -1,5 +1,6 @@
 import { api } from '@/lib/axios';
 import { API_ENDPOINTS } from '@/config/api';
+import { getPriceArm } from '@/lib/priceTest';
 import type { Payment, ApiResponse } from '@/types/api.types';
 
 export interface CreatePaymentRequest {
@@ -39,7 +40,9 @@ export interface FlashPlusVerifyResult {
 
 export const paymentApi = {
   create: async (data: CreatePaymentRequest): Promise<ApiResponse<CreatePaymentResponse>> => {
-    const response = await api.post(API_ENDPOINTS.PAYMENT.CREATE, data);
+    // The price-test arm goes with every album payment; the server stamps it on
+    // the event and charges that arm's price. פלאש+ ignores it.
+    const response = await api.post(API_ENDPOINTS.PAYMENT.CREATE, { ...data, priceArm: getPriceArm() });
     return response.data;
   },
 
@@ -70,7 +73,7 @@ export const paymentApi = {
   },
 
   payWithCoupon: async (data: PayWithCouponRequest): Promise<ApiResponse<Payment>> => {
-    const response = await api.post(API_ENDPOINTS.PAYMENT.PAY_WITH_COUPON, data);
+    const response = await api.post(API_ENDPOINTS.PAYMENT.PAY_WITH_COUPON, { ...data, priceArm: getPriceArm() });
     return response.data;
   },
 

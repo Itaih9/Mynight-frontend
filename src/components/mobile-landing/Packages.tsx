@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/config/routes';
 import { packagesApi } from '@/services/api';
+import { getPriceArm } from '@/lib/priceTest';
 
 interface PackagesProps {
   highlightedPackageIndex?: number | null;
@@ -124,7 +125,7 @@ export const Packages: React.FC<PackagesProps> = ({ highlightedPackageIndex, ani
   // Override display name / english title / price from the admin-managed packages.
   useEffect(() => {
     let cancelled = false;
-    packagesApi.getPublic()
+    packagesApi.getPublic(getPriceArm())
       .then((res) => {
         if (cancelled || !res.data?.length) return;
         const overrides = new Map(res.data.map((p) => [p.key, p]));

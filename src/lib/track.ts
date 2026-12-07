@@ -16,6 +16,8 @@ declare global {
   }
 }
 
+import { getPriceArm } from './priceTest';
+
 const CURRENCY = 'ILS';
 
 const send = (
@@ -24,6 +26,8 @@ const send = (
   params: Record<string, unknown> = {},
   opts: { eventId?: string } = {},
 ) => {
+  // Every conversion carries the price-test arm, so results split by price.
+  params = { ...params, price_arm: getPriceArm() };
   try {
     if (opts.eventId) window.fbq?.('track', metaEvent, params, { eventID: opts.eventId });
     else window.fbq?.('track', metaEvent, params);

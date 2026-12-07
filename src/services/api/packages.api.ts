@@ -53,11 +53,13 @@ const RETRY_DELAYS_MS = [700, 1500, 3000];
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const packagesApi = {
-  getPublic: async (): Promise<ApiResponse<PackageItem[]>> => {
+  // `arm`: album price-test arm (lib/priceTest). Pass it where a couple is
+  // quoted a price they will be charged; leave it out elsewhere (gift cards).
+  getPublic: async (arm?: string): Promise<ApiResponse<PackageItem[]>> => {
     let lastError: unknown;
     for (let attempt = 0; ; attempt++) {
       try {
-        const response = await api.get('/api/packages');
+        const response = await api.get('/api/packages', arm ? { params: { arm } } : undefined);
         return response.data;
       } catch (error) {
         lastError = error;

@@ -24,6 +24,7 @@ import { ROUTES } from '@/config/routes';
 import { authApi, couponApi, paymentApi, packagesApi } from '@/services/api';
 import { SumitHostedCheckout } from '@/components/payment/SumitHostedCheckout';
 import { trackSignup, trackCheckout } from '@/lib/track';
+import { getPriceArm, capFixedDiscount } from '@/lib/priceTest';
 
 
 const OTP_PHONE_HISTORY = 'mynight_otp_phone_v1';
@@ -236,7 +237,7 @@ export const Register: React.FC = () => {
   useEffect(() => {
     let cancelled = false;
     packagesApi
-      .getPublic()
+      .getPublic(getPriceArm())
       .then((res) => {
         if (cancelled) return;
         const pkg = (res.data || []).find(
@@ -652,7 +653,7 @@ export const Register: React.FC = () => {
           const response = await couponApi.validate({ code: formData.coupon, packageName: currentPackage.hebrewName });
           const data = response.data;
           if (data?.valid && ((data.discountAmount && data.discountAmount > 0) || (data.discountPercent && data.discountPercent > 0))) {
-              const fixed = data.discountAmount && data.discountAmount > 0 ? data.discountAmount : 0;
+              const fixed = data.discountAmount && data.discountAmount > 0 ? capFixedDiscount(data.discountAmount, basePrice) : 0;
               const discountAmount = fixed > 0
                 ? Math.min(fixed, basePrice)
                 : Math.round((basePrice * (data.discountPercent || 0)) / 100 * 100) / 100;
