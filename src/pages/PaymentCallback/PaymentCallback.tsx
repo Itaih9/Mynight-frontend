@@ -5,6 +5,7 @@ import { paymentApi } from '@/services/api';
 import { ROUTES } from '@/config/routes';
 import { useUserStore } from '@/store/userStore';
 import { BuildingGalleryLoader } from '@/components/common';
+import { trackPurchase } from '@/lib/track';
 
 const PaymentCallback: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -27,6 +28,10 @@ const PaymentCallback: React.FC = () => {
         const res = await paymentApi.verifySumitRedirect(paymentId);
         if (cancelled) return;
         if (res.success) {
+          const paid = res.data as any;
+          if (paid && Number(paid.amount) > 0) {
+            trackPurchase(paymentId, Number(paid.amount), paid.currency || 'ILS', paid.metadata?.packageName);
+          }
           setStatus('success');
           setMessage('התשלום הושלם בהצלחה');
         } else {

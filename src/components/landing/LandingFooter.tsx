@@ -1,6 +1,7 @@
 import React from 'react';
 import { Heart } from 'lucide-react';
 import logoSvg from '@/assets/logo.svg';
+import { trackContact } from '@/lib/track';
 
 const logoUrl = logoSvg;
 
@@ -19,6 +20,7 @@ const LandingFooter: React.FC = () => {
         <div className="md:order-2 md:justify-self-center">
             <a
               href="https://wa.me/972557715275"
+            onClick={() => trackContact('whatsapp: landing footer')}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-green-500 hover:bg-green-600 text-white transition-colors"

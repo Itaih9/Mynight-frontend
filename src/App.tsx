@@ -3,6 +3,7 @@ import { AppRoutes } from './routes/AppRoutes';
 import { ScrollRestoration } from './components/common/ScrollRestoration';
 import { PixelPageViews } from './components/common/PixelPageViews';
 import { GaPageViews } from './components/common/GaPageViews';
+import { RouteMeta } from './components/common/RouteMeta';
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
       <ScrollRestoration />
       <PixelPageViews />
       <GaPageViews />
+      <RouteMeta />
       <div className="min-h-screen bg-white font-sans">
         <AppRoutes />
       </div>

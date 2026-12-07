@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /guest/
+Disallow: /gallery
+Disallow: /gallery-login
+Disallow: /camera/
+Disallow: /upload
+Disallow: /login
+Disallow: /payment-callback
+Disallow: /gift-callback
+Disallow: /gift/
+Disallow: /coupon
+Disallow: /affiliate/login
+Disallow: /affiliate/dashboard
+Disallow: /flash/event
+Disallow: /flash/thanks
+Disallow: /flash/legacy
+Allow: /gallery-showcase
+
+Sitemap: https://mynight.co.il/sitemap.xml

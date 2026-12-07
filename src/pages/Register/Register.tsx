@@ -23,6 +23,7 @@ import { useUserStore } from '@/store/userStore';
 import { ROUTES } from '@/config/routes';
 import { authApi, couponApi, paymentApi, packagesApi } from '@/services/api';
 import { SumitHostedCheckout } from '@/components/payment/SumitHostedCheckout';
+import { trackSignup, trackCheckout } from '@/lib/track';
 
 
 const OTP_PHONE_HISTORY = 'mynight_otp_phone_v1';
@@ -452,6 +453,7 @@ export const Register: React.FC = () => {
         if (response.data.event) {
           setCurrentEvent(response.data.event);
         }
+        trackSignup(currentPackage.hebrewName);
         setStep('loading');
       }
     } catch (err: any) {
@@ -490,6 +492,7 @@ export const Register: React.FC = () => {
           if (response.data.event) {
             setCurrentEvent(response.data.event);
           }
+          trackSignup(currentPackage.hebrewName);
           setShowOtpModal(false);
           setStep('loading');
         }
@@ -602,6 +605,7 @@ export const Register: React.FC = () => {
         setPaymentConfirmed(true);
         return;
       }
+      trackCheckout(finalPrice, currentPackage.hebrewName);
       setSumitRedirectPaymentId(paymentId);
     } catch (err: any) {
       setSumitRedirectError(err?.response?.data?.error || err?.message || 'שגיאה ביצירת תשלום');

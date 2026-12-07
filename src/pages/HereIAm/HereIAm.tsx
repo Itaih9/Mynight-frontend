@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, ScanFace, Camera, Send } from 'lucide-react';
 import { contactApi } from '@/services/api/contact.api';
+import { trackLead } from '@/lib/track';
 
 /**
  * Dedicated product page for the Here I Am package (החכמה).
@@ -41,6 +42,7 @@ export const HereIAm = () => {
         subject: 'ליד — Here I Am',
         message: `בקשת פרטים על Here I Am\nשם: ${name.trim()}\nטלפון: ${phone.trim()}\nתאריך חתונה: ${weddingDate || 'לא צוין'}`,
       });
+      trackLead('Here I Am');
       setSent(true);
     } catch (err: any) {
       setError(err?.response?.data?.error || 'משהו השתבש, נסו שוב');
