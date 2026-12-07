@@ -595,15 +595,12 @@ const LandingPackages: React.FC<LandingPackagesProps> = ({ highlightedPackageInd
                                             willChange: 'transform'
                                         }}
                                       >
+                                          {/* Launch sale: today's price, struck, beside the new one (owner's
+                                              pick). Above it collided with the CTA word. */}
                                           {sale?.was[pkg.key] && (
-                                            <span
-                                              className="absolute left-0 right-0 text-center"
-                                              style={{ top: '-0.62em', fontSize: '0.42em', lineHeight: 1 }}
-                                            >
-                                              <span className="relative inline-block" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                                                ₪{sale.was[pkg.key]}
-                                                <span style={{ position: 'absolute', left: '-4px', right: '-4px', top: '48%', height: '3px', background: '#e0483d', transform: 'rotate(-11deg)', borderRadius: '2px' }} />
-                                              </span>
+                                            <span className="relative inline-block" style={{ fontSize: '0.55em', marginRight: '14px', color: 'rgba(255,255,255,0.8)', lineHeight: 1 }}>
+                                              {sale.was[pkg.key]}₪
+                                              <span style={{ position: 'absolute', left: '-4px', right: '-4px', top: '48%', height: '3px', background: '#e0483d', transform: 'rotate(-11deg)', borderRadius: '2px' }} />
                                             </span>
                                           )}
                                           <span
