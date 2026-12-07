@@ -1,6 +1,11 @@
 import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { WEDDING_IMAGES } from './constants';
 
+// Pixels per second (was 0.6px per frame, which slowed down whenever frames
+// dropped). A long gap, e.g. a background tab, must not jump the feed.
+const SPEED_PX_PER_SEC = 0.6 * 60;
+const MAX_FRAME_MS = 50;
+
 const PhoneMockup: React.FC = () => {
   const [feed, setFeed] = useState<{id: number, src: string}[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -45,8 +50,18 @@ const PhoneMockup: React.FC = () => {
 
   useEffect(() => {
     let animationFrameId: number;
-    const animate = () => {
-      scrollY.current -= 0.6;
+    let last = 0;
+    // Decode every feed photo up front so new rows don't decode mid-scroll.
+    WEDDING_IMAGES.forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      img.decode?.().catch(() => {});
+    });
+    const animate = (now: number) => {
+      const dt = last ? Math.min(now - last, MAX_FRAME_MS) : 16;
+      last = now;
+      scrollY.current -= (SPEED_PX_PER_SEC * dt) / 1000;
       if (scrollY.current <= -rowHeightRef.current && !isUpdating.current) {
         isUpdating.current = true;
         setFeed(prev => [...prev.slice(2), ...getNextPair()]);
@@ -90,13 +105,9 @@ const PhoneMockup: React.FC = () => {
       </div>
 
       <div className="absolute top-[2%] left-[7.5%] right-[7.5%] bottom-[3%] rounded-[35px] overflow-hidden z-20 flex flex-col">
-        <div
-            className="absolute inset-0 flex flex-col justify-end px-3"
-            style={{
-                maskImage: 'linear-gradient(to bottom, transparent 0px, transparent 113px, black 113px, black calc(100% - 59px), transparent calc(100% - 59px))',
-                WebkitMaskImage: 'linear-gradient(to bottom, transparent 0px, transparent 113px, black 113px, black calc(100% - 59px), transparent calc(100% - 59px))'
-            }}
-        >
+        {/* Clip instead of a hard-edged mask-image: same band, no per-frame repaint. */}
+        <div className="absolute left-0 right-0 top-[113px] bottom-[59px] overflow-hidden">
+        <div className="absolute left-0 right-0 -top-[113px] -bottom-[59px] flex flex-col justify-end px-3">
             <div
               ref={containerRef}
               className="grid grid-cols-2 gap-3 pb-4 will-change-transform"
@@ -115,12 +126,13 @@ const PhoneMockup: React.FC = () => {
                               className="aspect-square bg-stone-50 rounded-lg overflow-hidden border border-stone-100"
                               style={{ boxShadow: '0 0 5px 1px rgba(219, 199, 83, 0.25)' }}
                           >
-                              <img src={item.src} className="w-full h-full object-cover" alt="feed" />
+                              <img src={item.src} className="w-full h-full object-cover" alt="feed" decoding="async" />
                           </div>
                       </div>
                     );
                 })}
             </div>
+        </div>
         </div>
       </div>
     </div>

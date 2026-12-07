@@ -10,7 +10,28 @@ type RowData = {
 const VISIBLE_ROWS = 6;
 const BUFFER_ROWS = 4;
 const TOTAL_ROWS = VISIBLE_ROWS + BUFFER_ROWS;
-const SPEED = 0.35;
+// Pixels per second. The feed used to move a fixed 0.35px per frame, so its
+// speed followed the frame rate: whenever the phone dropped frames (low-power
+// mode caps at 30fps, a busy main thread, a background tab) it visibly slowed,
+// then sped back up. Time-based motion keeps one speed whatever the frame rate.
+const SPEED_PX_PER_SEC = 0.35 * 60;
+// A long gap (tab hidden, page scrolled away and back) must not jump the feed.
+const MAX_FRAME_MS = 50;
+
+// Fetch and decode every feed photo once, up front. Rows recycle by swapping
+// img.src; when that src was not decoded yet, the decode landed on the main
+// thread mid-scroll and the feed stuttered each time a new photo came in.
+let feedImagesWarmed = false;
+const warmFeedImages = () => {
+  if (feedImagesWarmed) return;
+  feedImagesWarmed = true;
+  WEDDING_IMAGES.forEach((src) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    img.decode?.().catch(() => {});
+  });
+};
 
 export const PhoneMockup: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -78,6 +99,19 @@ export const PhoneMockup: React.FC = () => {
     initializedRef.current = true;
   }, []);
 
+  // Only animate while the mockup is on screen.
+  const visibleRef = useRef(true);
+  useEffect(() => {
+    warmFeedImages();
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) => {
+      visibleRef.current = entry.isIntersecting;
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     const timeout = setTimeout(() => {
       measureLayout();
@@ -96,14 +130,25 @@ export const PhoneMockup: React.FC = () => {
 
       applyPositions();
 
-      const animate = () => {
+      let last = 0;
+      const animate = (now: number) => {
         if (!rowHeightRef.current || !totalTrackHeightRef.current) {
           animationRef.current = requestAnimationFrame(animate);
           return;
         }
 
+        const dt = last ? Math.min(now - last, MAX_FRAME_MS) : 16;
+        last = now;
+        const step = (SPEED_PX_PER_SEC * dt) / 1000;
+
+        // Off screen: keep the loop alive but skip the work.
+        if (!visibleRef.current) {
+          animationRef.current = requestAnimationFrame(animate);
+          return;
+        }
+
         for (let i = 0; i < positionsRef.current.length; i++) {
-          positionsRef.current[i] -= SPEED;
+          positionsRef.current[i] -= step;
         }
 
         for (let i = 0; i < positionsRef.current.length; i++) {
@@ -155,15 +200,11 @@ export const PhoneMockup: React.FC = () => {
       </div>
 
       <div className="absolute -top-[3px] left-[7.5%] right-[7.5%] bottom-[1.5%] rounded-[35px] overflow-hidden z-20">
-        <div
-          className="absolute inset-0 px-3"
-          style={{
-            maskImage:
-              'linear-gradient(to bottom, transparent 0px, transparent 113px, black 113px, black calc(100% - 59px), transparent calc(100% - 59px))',
-            WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0px, transparent 113px, black 113px, black calc(100% - 59px), transparent calc(100% - 59px))',
-          }}
-        >
+        {/* Shows only the band from 113px to 59px above the bottom. This was a
+            hard-edged mask-image; a mask over moving content is repainted on
+            every frame, while a clip is free. Same edges, same pixels. */}
+        <div className="absolute left-0 right-0 top-[113px] bottom-[59px] overflow-hidden">
+        <div className="absolute left-0 right-0 -top-[113px] -bottom-[59px] px-3">
           <div
             ref={containerRef}
             className="relative w-full h-full"
@@ -186,6 +227,7 @@ export const PhoneMockup: React.FC = () => {
                     src={rowsDataRef.current[index]?.left}
                     className="w-full h-full object-cover"
                     alt="feed-left"
+                    decoding="async"
                     draggable={false}
                   />
                 </div>
@@ -199,12 +241,14 @@ export const PhoneMockup: React.FC = () => {
                     src={rowsDataRef.current[index]?.right}
                     className="w-full h-full object-cover"
                     alt="feed-right"
+                    decoding="async"
                     draggable={false}
                   />
                 </div>
               </div>
             ))}
           </div>
+        </div>
         </div>
       </div>
     </div>
