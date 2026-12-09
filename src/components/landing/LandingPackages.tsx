@@ -595,14 +595,9 @@ const LandingPackages: React.FC<LandingPackagesProps> = ({ highlightedPackageInd
                                             willChange: 'transform'
                                         }}
                                       >
-                                          {/* Launch sale: today's price, struck, beside the new one (owner's
-                                              pick). Above it collided with the CTA word. */}
-                                          {sale?.was[pkg.key] && (
-                                            <span className="relative inline-block" style={{ fontSize: '0.55em', marginRight: '14px', color: 'rgba(255,255,255,0.8)', lineHeight: 1 }}>
-                                              {sale.was[pkg.key]}₪
-                                              <span style={{ position: 'absolute', left: '-4px', right: '-4px', top: '48%', height: '3px', background: '#e0483d', transform: 'rotate(-11deg)', borderRadius: '2px' }} />
-                                            </span>
-                                          )}
+                                          {/* The price sits centred on its own; the struck launch price hangs off its right
+                                              edge (absolute), so it never pushes the price sideways. Owner's call. */}
+                                          <span className="relative inline-flex items-center">
                                           <span
                                               className="inline-block origin-center"
                                               style={{ transform: `scale(${cfg.priceScaleX}, ${cfg.priceScaleY})` }}
@@ -614,6 +609,13 @@ const LandingPackages: React.FC<LandingPackagesProps> = ({ highlightedPackageInd
                                               style={{ transform: `translate(${cfg.priceSymbolX || 0}px, ${cfg.priceSymbolY}px) scale(${cfg.priceSymbolScaleX}, ${cfg.priceSymbolScaleY})` }}
                                           >
                                               {priceSymbol}
+                                          </span>
+                                          {sale?.was[pkg.key] && (
+                                            <span className="absolute inline-block" style={{ left: '100%', top: '50%', transform: 'translateY(-50%)', marginLeft: '18px', whiteSpace: 'nowrap', fontSize: '0.55em', color: 'rgba(255,255,255,0.8)', lineHeight: 1 }}>
+                                              {sale.was[pkg.key]}₪
+                                              <span style={{ position: 'absolute', left: '-4px', right: '-4px', top: '48%', height: '3px', background: '#e0483d', transform: 'rotate(-11deg)', borderRadius: '2px' }} />
+                                            </span>
+                                          )}
                                           </span>
                                       </div>
                                     </button>
