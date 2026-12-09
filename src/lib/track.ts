@@ -17,6 +17,7 @@ declare global {
 }
 
 import { getPriceArm } from './priceTest';
+import { readCouponArm } from './couponTest';
 
 const CURRENCY = 'ILS';
 
@@ -27,7 +28,9 @@ const send = (
   opts: { eventId?: string } = {},
 ) => {
   // Every conversion carries the price-test arm, so results split by price.
-  params = { ...params, price_arm: getPriceArm() };
+  // And the coupon-test arm, for visitors who came through ?promo=zugot.
+  const couponArm = readCouponArm();
+  params = { ...params, price_arm: getPriceArm(), ...(couponArm ? { coupon_arm: couponArm } : {}) };
   try {
     if (opts.eventId) window.fbq?.('track', metaEvent, params, { eventID: opts.eventId });
     else window.fbq?.('track', metaEvent, params);

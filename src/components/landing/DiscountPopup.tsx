@@ -1,20 +1,34 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { COUPON_TEST_ENDS, COUPON_TEST_PROMO, assignCouponArm } from '@/lib/couponTest';
 
 /**
  * Landing-page discount popup, driven by the ?promo= URL param so Meta ads can
  * point at a variant (or at the plain URL for no popup):
  *   /?promo=summer40  -> 40% off, code SUMMER40
  *   /?promo=summer25  -> 25% off, code SUMMER25
+ *   /?promo=zugot     -> coupon-size test: 10/15/25% at random, kept per
+ *                        browser (lib/couponTest.ts), codes ZUGOT10/15/25
  * Appears 3s after load, on every load/refresh (no session guard, by design).
- * Self-expires after the promo window so it needs no redeploy to end.
+ * Each variant self-expires after its window so it needs no redeploy to end.
  */
 
-// Stops showing at this instant (end of July 2026, local).
-const EXPIRES_AT = new Date('2026-08-01T00:00:00');
+type Variant = { percent: number; code: string; until: string; expires: Date };
 
-const VARIANTS: Record<string, { percent: number; code: string }> = {
-  summer40: { percent: 40, code: 'SUMMER40' },
-  summer25: { percent: 25, code: 'SUMMER25' },
+const SUMMER_ENDS = new Date('2026-08-01T00:00:00');
+
+const VARIANTS: Record<string, Variant> = {
+  summer40: { percent: 40, code: 'SUMMER40', until: 'לרוכשים עד סוף חודש יולי', expires: SUMMER_ENDS },
+  summer25: { percent: 25, code: 'SUMMER25', until: 'לרוכשים עד סוף חודש יולי', expires: SUMMER_ENDS },
+};
+
+const pickVariant = (promo: string): Variant | null => {
+  if (promo === COUPON_TEST_PROMO) {
+    if (new Date() >= COUPON_TEST_ENDS) return null;
+    const arm = assignCouponArm();
+    return { percent: Number(arm), code: `ZUGOT${arm}`, until: 'לרוכשים עד 31.12', expires: COUPON_TEST_ENDS };
+  }
+  const v = VARIANTS[promo];
+  return v && new Date() < v.expires ? v : null;
 };
 
 const CONFETTI_COLORS = ['#F5C518', '#F9D970', '#111111', '#E8B923', '#ffffff'];
@@ -64,9 +78,8 @@ const Confetti = () => {
 export const DiscountPopup = () => {
   const variant = useMemo(() => {
     if (typeof window === 'undefined') return null;
-    if (new Date() >= EXPIRES_AT) return null;
     const promo = new URLSearchParams(window.location.search).get('promo');
-    return promo ? VARIANTS[promo.toLowerCase()] ?? null : null;
+    return promo ? pickVariant(promo.toLowerCase()) : null;
   }, []);
 
   const [open, setOpen] = useState(false);
@@ -116,7 +129,7 @@ export const DiscountPopup = () => {
           {variant.percent}%
         </div>
         <h2 className="mt-2 text-2xl font-bold text-stone-900">הנחה על כל החבילות</h2>
-        <p className="mt-2 text-base text-stone-500">לרוכשים עד סוף חודש יולי</p>
+        <p className="mt-2 text-base text-stone-500">{variant.until}</p>
 
         <button
           onClick={copyCode}
