@@ -19,7 +19,7 @@ const LandingFooter: React.FC = () => {
 
         <div className="md:order-2 md:justify-self-center">
             <a
-              href="https://wa.me/972557715275"
+              href="https://wa.me/972507709495"
             onClick={() => trackContact('whatsapp: landing footer')}
               target="_blank"
               rel="noopener noreferrer"

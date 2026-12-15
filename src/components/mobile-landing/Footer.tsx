@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
         {/* WhatsApp Contact - Center */}
         <div className="order-2 flex justify-center flex-1">
             <a
-              href="https://wa.me/972557715275"
+              href="https://wa.me/972507709495"
             onClick={() => trackContact('whatsapp: mobile footer')}
               target="_blank"
               rel="noopener noreferrer"

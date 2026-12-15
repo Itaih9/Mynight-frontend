@@ -21,7 +21,7 @@ const Footer: React.FC = () => {
           </div>
 
           <a
-            href="https://wa.me/972557715275"
+            href="https://wa.me/972507709495"
             onClick={() => trackContact('whatsapp: footer')}
             target="_blank"
             rel="noopener noreferrer"
