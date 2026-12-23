@@ -56,6 +56,15 @@ export const trackLead = (source: string) =>
 export const trackContact = (source: string) =>
   send('Contact', 'contact', { content_name: source });
 
+/** Tap on a button that jumps to the packages. GA4 only: Meta has no standard event for it. */
+export const trackPackagesTap = (source: string) => {
+  try {
+    window.gtag?.('event', 'packages_tap', { content_name: source, price_arm: getPriceArm() });
+  } catch {
+    /* gtag blocked or not loaded */
+  }
+};
+
 /** Payment session about to open. */
 export const trackCheckout = (value: number, packageName?: string) =>
   send('InitiateCheckout', 'begin_checkout', {

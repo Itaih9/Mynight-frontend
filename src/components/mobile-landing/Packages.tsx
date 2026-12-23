@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/config/routes';
 import { packagesApi } from '@/services/api';
@@ -297,6 +298,9 @@ export const Packages: React.FC<PackagesProps> = ({ highlightedPackageIndex, ani
             </div>
           </div>
 
+          {/* Where the phone bar's button lands: past the title, so the prices fit above the bar. */}
+          <div id="packages-table" style={{ scrollMarginTop: '8px' }} />
+
           {saleEnds !== null && (
             <div style={{ display: 'flex', justifyContent: 'center', margin: '2px 0 6px' }}>
               <span style={{ display: 'inline-block', fontFamily: "'Assistant',sans-serif", fontSize: '14px', fontWeight: 800, color: '#6b4e00', background: '#FFF1BF', border: '1px solid #F5D46B', borderRadius: '999px', padding: '4px 14px' }}>
@@ -420,10 +424,11 @@ export const Packages: React.FC<PackagesProps> = ({ highlightedPackageIndex, ani
         </div>
       </div>
 
-      {infoModal && (
+      {/* On <body>, so it covers the whole page: this section is its own layer. */}
+      {infoModal && createPortal(
         <div
           className="fixed inset-0 z-[9999] flex items-center justify-center p-6"
-          style={{ background: 'rgba(35,35,35,.55)' }}
+          style={{ background: 'rgba(35,35,35,.55)', fontFamily: "'Assistant',sans-serif" }}
           onClick={closeInfo}
           dir="rtl"
         >
@@ -439,7 +444,8 @@ export const Packages: React.FC<PackagesProps> = ({ highlightedPackageIndex, ani
             <div style={{ fontSize: '13px', color: '#5F5F5F', lineHeight: 1.6 }}>{infoModal.body}</div>
             <button onClick={closeInfo} style={{ marginTop: '16px', width: '100%', padding: '10px 0', borderRadius: '10px', border: 'none', background: '#232323', color: '#fff', fontFamily: "'Assistant',sans-serif", fontSize: '14px', fontWeight: 700, cursor: 'pointer' }}>אפשר להתקדם</button>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </section>
   );

@@ -11,6 +11,7 @@ import { Features } from './Features';
 import { Reviews } from './Reviews';
 import { VendorCTA } from './VendorCTA';
 import { Footer } from './Footer';
+import { StickyBar } from './StickyBar';
 
 export const MobileLandingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -83,6 +84,8 @@ export const MobileLandingPage: React.FC = () => {
       <VendorCTA />
 
       <Footer />
+
+      <StickyBar />
 
       <style dangerouslySetInnerHTML={{ __html: `
         @keyframes marquee-photos {
