@@ -298,9 +298,6 @@ export const Packages: React.FC<PackagesProps> = ({ highlightedPackageIndex, ani
             </div>
           </div>
 
-          {/* Where the phone bar's button lands: past the title, so the prices fit above the bar. */}
-          <div id="packages-table" style={{ scrollMarginTop: '8px' }} />
-
           {saleEnds !== null && (
             <div style={{ display: 'flex', justifyContent: 'center', margin: '2px 0 6px' }}>
               <span style={{ display: 'inline-block', fontFamily: "'Assistant',sans-serif", fontSize: '14px', fontWeight: 800, color: '#6b4e00', background: '#FFF1BF', border: '1px solid #F5D46B', borderRadius: '999px', padding: '4px 14px' }}>
@@ -309,6 +306,8 @@ export const Packages: React.FC<PackagesProps> = ({ highlightedPackageIndex, ani
             </div>
           )}
 
+          {/* Where the phone bar's button lands: past the title and sale tag, so the prices fit above the bar on small phones. */}
+          <div id="packages-table" />
           <div style={{ padding: '10px 0 4px' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1.1fr minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)', columnGap: '6px', rowGap: 0 }}>
 
