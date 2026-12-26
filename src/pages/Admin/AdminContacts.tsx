@@ -159,7 +159,7 @@ export const AdminContacts = () => {
                     <div>
                       <h2 className="text-lg font-semibold text-slate-900">{selectedContact.subject}</h2>
                       <p className="text-sm text-slate-600">
-                        From: {selectedContact.name} ({selectedContact.email})
+                        From: {selectedContact.name}{selectedContact.email ? ` (${selectedContact.email})` : ''}
                       </p>
                       {selectedContact.phone && (
                         <p className="text-sm text-slate-500">Phone: {selectedContact.phone}</p>
@@ -193,6 +193,7 @@ export const AdminContacts = () => {
                     </select>
                   </div>
 
+                  {selectedContact.email && (
                   <div className="mt-4 pt-4 border-t border-slate-200">
                     <a
                       href={`mailto:${selectedContact.email}?subject=Re: ${selectedContact.subject}`}
@@ -202,6 +203,7 @@ export const AdminContacts = () => {
                       Reply via Email
                     </a>
                   </div>
+                  )}
                 </>
               ) : (
                 <div className="flex flex-col items-center justify-center h-64 text-slate-400">

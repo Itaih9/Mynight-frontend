@@ -1,5 +1,6 @@
 import React from 'react';
 import { trackContact, trackPackagesTap } from '@/lib/track';
+import { useAlbumPrices } from '@/lib/useAlbumPrices';
 
 /**
  * Bar fixed to the bottom of the phone homepage: packages + WhatsApp.
@@ -11,6 +12,9 @@ import { trackContact, trackPackagesTap } from '@/lib/track';
  * popup (999), the menu (1200) and the package info dialog.
  */
 export const StickyBar: React.FC = () => {
+  const albums = useAlbumPrices();
+  const from = albums ? Math.min(...albums.map((p) => p.price)) : null;
+
   const goToPackages = () => {
     trackPackagesTap('mobile bar');
     document.getElementById('packages-table')?.scrollIntoView({ behavior: 'smooth' });
@@ -41,10 +45,11 @@ export const StickyBar: React.FC = () => {
 
         <button
           type="button"
+          dir="rtl"
           onClick={goToPackages}
           className="flex-1 h-[52px] rounded-2xl bg-gradient-to-r from-[#FACD21] to-[#F5DB5E] text-[#232323] text-[20px] font-extrabold font-['Assistant'] shadow-[0_6px_14px_-6px_rgba(0,0,0,0.35)] active:brightness-95"
         >
-          לחבילות
+          {from === null ? 'לחבילות' : `לחבילות · החל מ-₪${from}`}
         </button>
       </div>
     </>

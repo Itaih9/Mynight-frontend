@@ -4,7 +4,7 @@ import type { ApiResponse } from '@/types/api.types';
 
 export interface ContactSubmitRequest {
   name: string;
-  email: string;
+  email?: string;
   phone?: string;
   subject: string;
   message: string;

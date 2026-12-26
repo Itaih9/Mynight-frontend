@@ -4,7 +4,7 @@
  * The ads link to /?promo=zugot. Each browser that arrives that way is given
  * one of three discounts at random and keeps it, so a visitor always sees the
  * same code. The codes are real coupons in the admin (ZUGOT10/15/25, ending
- * 31.12.2026), so each code's usedCount there is the purchase count per arm.
+ * 31.1.2027, extended from 31.12 by the owner on 2026-12-26), so each code's usedCount there is the purchase count per arm.
  * The arm also rides on every conversion event (see track.ts) and is set as a
  * GA4 user property, so visits and signups split by arm too.
  *
@@ -16,7 +16,7 @@ export type CouponArm = '10' | '15' | '25';
 export const COUPON_TEST_PROMO = 'zugot';
 const ARMS: CouponArm[] = ['10', '15', '25'];
 const STORAGE_KEY = 'mn-coupon-arm-2026-12';
-export const COUPON_TEST_ENDS = new Date('2027-01-01T00:00:00+02:00');
+export const COUPON_TEST_ENDS = new Date('2027-02-01T00:00:00+02:00');
 
 const isArm = (v: unknown): v is CouponArm => typeof v === 'string' && (ARMS as string[]).includes(v);
 

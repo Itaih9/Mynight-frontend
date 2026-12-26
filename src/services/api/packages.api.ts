@@ -37,7 +37,7 @@ export interface PackageItem {
   price: number;
   compareAtPrice?: number;
   // Price test launch sale: compareAtPrice is then the normal price, struck
-  // through, and launchSaleEnds the label's end date (e.g. "31.12").
+  // through, and launchSaleEnds the label's end date (e.g. "31.1").
   launchSale?: boolean;
   launchSaleEnds?: string;
   order: number;

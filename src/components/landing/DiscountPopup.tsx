@@ -25,7 +25,7 @@ const pickVariant = (promo: string): Variant | null => {
   if (promo === COUPON_TEST_PROMO) {
     if (new Date() >= COUPON_TEST_ENDS) return null;
     const arm = assignCouponArm();
-    return { percent: Number(arm), code: `ZUGOT${arm}`, until: 'לרוכשים עד 31.12', expires: COUPON_TEST_ENDS };
+    return { percent: Number(arm), code: `ZUGOT${arm}`, until: 'לרוכשים עד 31.1', expires: COUPON_TEST_ENDS };
   }
   const v = VARIANTS[promo];
   return v && new Date() < v.expires ? v : null;
