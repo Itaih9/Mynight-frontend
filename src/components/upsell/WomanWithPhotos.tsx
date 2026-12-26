@@ -50,7 +50,7 @@ export const WomanWithPhotos = ({
     </div>
 
     <img
-      src="/images/woman-holding-phone.png"
+      src="/images/woman-holding-phone.webp"
       alt=""
       loading="lazy"
       className={`relative z-[1] object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.14)] ${womanClassName}`}

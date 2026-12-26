@@ -4,6 +4,7 @@ import { CelebrationButton } from './CelebrationButton';
 import { PhoneMockup } from './PhoneMockup';
 import { FloatingPhoto } from './FloatingPhoto';
 import { WEDDING_IMAGES } from './constants';
+import { pictureLink, PICTURE_LINK_STYLE } from '@/lib/pictureLink';
 
 const DESKTOP_PATHS = {
   leftTop: {
@@ -688,9 +689,11 @@ export const Experience: React.FC<{ onMoreInfoClick: () => void; onGiantClick: (
                 <div
                   id="phone-mockup-container"
                   ref={phoneRef}
+                  {...pictureLink('home phone', onGiantClick)}
                   data-debug-id="exp-phone"
                   className="relative z-[200] w-[280px] sm:w-[320px] mx-auto"
                   style={isMobile ? {
+                    ...PICTURE_LINK_STYLE,
                     transform: `scale(${layoutConfig.phoneScale}) translate(${layoutConfig.phoneX}px, ${layoutConfig.phoneY}px)`,
                     ...getElementStyle('exp-phone')
                   } : {}}

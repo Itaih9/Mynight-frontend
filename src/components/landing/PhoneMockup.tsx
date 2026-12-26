@@ -88,7 +88,7 @@ const PhoneMockup: React.FC = () => {
   return (
     <div className="relative w-[280px] h-[568px] sm:w-[320px] sm:h-[650px] transform-gpu">
       <img
-        src="/images/phone-mockup.png"
+        src="/images/phone-mockup.webp"
         className="absolute inset-0 w-full h-full z-10 pointer-events-none drop-shadow-[0_30px_30px_rgba(0,0,0,0.25)]"
         alt="Phone Frame"
       />

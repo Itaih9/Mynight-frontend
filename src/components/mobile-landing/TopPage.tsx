@@ -3,6 +3,7 @@ import { CelebrationButton } from './CelebrationButton';
 import { ArrowDown } from 'lucide-react';
 import { SplitText } from './SplitText';
 import { HighlightEffect } from './utils/HighlightEffect';
+import { pictureLink, PICTURE_LINK_STYLE } from '@/lib/pictureLink';
 
 const INTRO_FLOATING_IMAGES = [
   'https://d1sayt91mdit04.cloudfront.net/static/landing/hero-1.jpg',    // AA
@@ -305,8 +306,9 @@ export const TopPage: React.FC<TopPageProps> = ({ onMoreInfoClick }) => {
             {/* Wrapper div for stable positioning/sizing (Ref is here) */}
             <div 
                 ref={womanRef}
-                className={`relative z-10 pointer-events-none select-none flex items-end justify-center`}
-                style={womanStyle}
+                {...pictureLink('home hero', onMoreInfoClick)}
+                className={`relative z-10 select-none flex items-end justify-center`}
+                style={{ ...womanStyle, ...PICTURE_LINK_STYLE }}
             >
                 {/* Visual Distance Indicators (Mobile Only) */}
                 {isMeasuring && (
@@ -413,7 +415,7 @@ export const TopPage: React.FC<TopPageProps> = ({ onMoreInfoClick }) => {
 
                 {/* Inner Image for animation */}
                 <img
-                 src="/images/woman-holding-phone.png"
+                 src="/images/woman-holding-phone.webp"
                  alt="Woman Holding Phone"
                  loading="eager"
                  decoding="async"

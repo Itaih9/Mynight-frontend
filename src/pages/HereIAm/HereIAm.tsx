@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Check, ScanFace, Camera, Send } from 'lucide-react';
 import { contactApi } from '@/services/api/contact.api';
 import { trackLead } from '@/lib/track';
+import { ROUTES } from '@/config/routes';
+import { pictureLink, PICTURE_LINK_STYLE } from '@/lib/pictureLink';
 
 /**
  * Dedicated product page for the Here I Am package (החכמה).
@@ -21,6 +24,7 @@ const FLOATING_SHOTS = [
 ];
 
 export const HereIAm = () => {
+  const navigate = useNavigate();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -82,7 +86,11 @@ export const HereIAm = () => {
             </a>
           </motion.div>
 
-          <div className="relative flex items-end justify-center min-h-[320px] md:min-h-[460px]">
+          <div
+            {...pictureLink('here i am hero', () => navigate(ROUTES.GALLERY_SHOWCASE))}
+            className="relative flex items-end justify-center min-h-[320px] md:min-h-[460px]"
+            style={PICTURE_LINK_STYLE}
+          >
             {/* guest photos floating behind her — same motif as the mobile hero */}
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               {FLOATING_SHOTS.map((src, i) => (
@@ -105,7 +113,7 @@ export const HereIAm = () => {
               ))}
             </div>
             <img
-              src="/images/woman-holding-phone.png"
+              src="/images/woman-holding-phone.webp"
               alt="אישה מחזיקה טלפון עם האלבום האישי"
               loading="eager"
               decoding="async"

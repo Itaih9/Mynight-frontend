@@ -1,55 +1,66 @@
+import { Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { ROUTES } from '../config/routes';
+import { lazyPage } from '../lib/lazyPage';
 
+// The two ad landing pages ship in the first file, so they open without a
+// second download. Every other page loads when it is visited.
 import Landing from '../pages/Landing/Landing';
-import Login from '../pages/Login/Login';
-import GalleryLogin from '../pages/Login/GalleryLogin';
-import Register from '../pages/Register/Register';
-import GiftChoice from '../pages/Gift/GiftChoice';
-import Gift from '../pages/Gift/Gift';
-import GiftClaim from '../pages/Gift/GiftClaim';
-import GiftCallback from '../pages/Gift/GiftCallback';
-import DisposableCamera from '../pages/DisposableCamera/DisposableCamera';
-import Flash from '../pages/Flash/Flash';
-import FlashLanding from '../pages/FlashLanding/FlashLanding';
-import FlashRegister from '../pages/FlashRegister/FlashRegister';
 import HereIAm from '../pages/HereIAm/HereIAm';
-import FlashPlus from '../pages/FlashPlus/FlashPlus';
-import FlashThanks from '../pages/FlashThanks/FlashThanks';
-import Upload from '../pages/Upload/Upload';
-import Gallery from '../pages/Gallery/Gallery';
-import GalleryShowcase from '../pages/GalleryShowcase/GalleryShowcase';
-import GuestLanding from '../pages/Guest/GuestLanding';
-import GuestSelfie from '../pages/Guest/GuestSelfie';
-import GuestUpload from '../pages/Guest/GuestUpload';
-import GuestGallery from '../pages/Guest/GuestGallery';
-import Affiliate from '../pages/Affiliate/Affiliate';
-import AffiliateLogin from '../pages/Affiliate/AffiliateLogin';
-import AffiliateDashboard from '../pages/Affiliate/AffiliateDashboard';
-import Help from '../pages/Help/Help';
-import Terms from '../pages/Terms/Terms';
-import Review from '../pages/Review/Review';
-import Coupon from '../pages/Coupon/Coupon';
-import PaymentCallback from '../pages/PaymentCallback/PaymentCallback';
-import {
-  AdminLogin,
-  AdminDashboard,
-  AdminUsers,
-  AdminEvents,
-  AdminCoupons,
-  AdminCampaigns,
-  AdminReferrals,
-  AdminAffiliates,
-  AdminContacts,
-  AdminReviews,
-  AdminAdmins,
-  AdminPhotoUpload,
-  AdminWithdrawals,
-  AdminPackages,
-} from '../pages/Admin';
+
+const Login = lazyPage(() => import('../pages/Login/Login'));
+const GalleryLogin = lazyPage(() => import('../pages/Login/GalleryLogin'));
+const Register = lazyPage(() => import('../pages/Register/Register'));
+const GiftChoice = lazyPage(() => import('../pages/Gift/GiftChoice'));
+const Gift = lazyPage(() => import('../pages/Gift/Gift'));
+const GiftClaim = lazyPage(() => import('../pages/Gift/GiftClaim'));
+const GiftCallback = lazyPage(() => import('../pages/Gift/GiftCallback'));
+const DisposableCamera = lazyPage(() => import('../pages/DisposableCamera/DisposableCamera'));
+const Flash = lazyPage(() => import('../pages/Flash/Flash'));
+const FlashLanding = lazyPage(() => import('../pages/FlashLanding/FlashLanding'));
+const FlashRegister = lazyPage(() => import('../pages/FlashRegister/FlashRegister'));
+const FlashPlus = lazyPage(() => import('../pages/FlashPlus/FlashPlus'));
+const FlashThanks = lazyPage(() => import('../pages/FlashThanks/FlashThanks'));
+const Upload = lazyPage(() => import('../pages/Upload/Upload'));
+const Gallery = lazyPage(() => import('../pages/Gallery/Gallery'));
+const GalleryShowcase = lazyPage(() => import('../pages/GalleryShowcase/GalleryShowcase'));
+const GuestLanding = lazyPage(() => import('../pages/Guest/GuestLanding'));
+const GuestSelfie = lazyPage(() => import('../pages/Guest/GuestSelfie'));
+const GuestUpload = lazyPage(() => import('../pages/Guest/GuestUpload'));
+const GuestGallery = lazyPage(() => import('../pages/Guest/GuestGallery'));
+const Affiliate = lazyPage(() => import('../pages/Affiliate/Affiliate'));
+const AffiliateLogin = lazyPage(() => import('../pages/Affiliate/AffiliateLogin'));
+const AffiliateDashboard = lazyPage(() => import('../pages/Affiliate/AffiliateDashboard'));
+const Help = lazyPage(() => import('../pages/Help/Help'));
+const Terms = lazyPage(() => import('../pages/Terms/Terms'));
+const Review = lazyPage(() => import('../pages/Review/Review'));
+const Coupon = lazyPage(() => import('../pages/Coupon/Coupon'));
+const PaymentCallback = lazyPage(() => import('../pages/PaymentCallback/PaymentCallback'));
+const AdminLogin = lazyPage(() => import('../pages/Admin/AdminLogin').then((m) => ({ default: m.AdminLogin })));
+const AdminDashboard = lazyPage(() => import('../pages/Admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
+const AdminUsers = lazyPage(() => import('../pages/Admin/AdminUsers').then((m) => ({ default: m.AdminUsers })));
+const AdminEvents = lazyPage(() => import('../pages/Admin/AdminEvents').then((m) => ({ default: m.AdminEvents })));
+const AdminCoupons = lazyPage(() => import('../pages/Admin/AdminCoupons').then((m) => ({ default: m.AdminCoupons })));
+const AdminCampaigns = lazyPage(() => import('../pages/Admin/AdminCampaigns').then((m) => ({ default: m.AdminCampaigns })));
+const AdminReferrals = lazyPage(() => import('../pages/Admin/AdminReferrals').then((m) => ({ default: m.AdminReferrals })));
+const AdminAffiliates = lazyPage(() => import('../pages/Admin/AdminAffiliates').then((m) => ({ default: m.AdminAffiliates })));
+const AdminContacts = lazyPage(() => import('../pages/Admin/AdminContacts').then((m) => ({ default: m.AdminContacts })));
+const AdminReviews = lazyPage(() => import('../pages/Admin/AdminReviews').then((m) => ({ default: m.AdminReviews })));
+const AdminAdmins = lazyPage(() => import('../pages/Admin/AdminAdmins').then((m) => ({ default: m.AdminAdmins })));
+const AdminPhotoUpload = lazyPage(() => import('../pages/Admin/AdminPhotoUpload').then((m) => ({ default: m.AdminPhotoUpload })));
+const AdminWithdrawals = lazyPage(() => import('../pages/Admin/AdminWithdrawals').then((m) => ({ default: m.AdminWithdrawals })));
+const AdminPackages = lazyPage(() => import('../pages/Admin/AdminPackages').then((m) => ({ default: m.AdminPackages })));
+
+/** Same spinner as the boot loader in index.html. */
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center bg-white">
+    <div className="w-[34px] h-[34px] rounded-full border-2 border-gray-200 border-t-black animate-spin" />
+  </div>
+);
 
 export const AppRoutes = () => {
   return (
+    <Suspense fallback={<PageLoader />}>
     <Routes>
       <Route path={ROUTES.HOME} element={<Landing />} />
       <Route path={ROUTES.LOGIN} element={<Login />} />
@@ -100,5 +111,6 @@ export const AppRoutes = () => {
       <Route path={ROUTES.ADMIN_PACKAGES} element={<AdminPackages />} />
       <Route path={ROUTES.ADMIN_UPLOAD} element={<AdminPhotoUpload />} />
     </Routes>
+    </Suspense>
   );
 };

@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import './tailwind.css';
 
 /**
  * Take down the boot spinner that index.html paints before any of this loaded.

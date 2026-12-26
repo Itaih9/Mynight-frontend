@@ -65,6 +65,15 @@ export const trackPackagesTap = (source: string) => {
   }
 };
 
+/** Tap on a picture that opens the sample gallery. GA4 only, like the packages tap. */
+export const trackSampleGalleryTap = (source: string) => {
+  try {
+    window.gtag?.('event', 'sample_gallery_tap', { content_name: source, price_arm: getPriceArm() });
+  } catch {
+    /* gtag blocked or not loaded */
+  }
+};
+
 /** Payment session about to open. */
 export const trackCheckout = (value: number, packageName?: string) =>
   send('InitiateCheckout', 'begin_checkout', {

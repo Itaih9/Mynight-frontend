@@ -281,7 +281,7 @@ const TopPage: React.FC<TopPageProps> = ({ onMoreInfoClick }) => {
                 }}
             >
                 <img
-                    src="/images/woman-holding-phone.png"
+                    src="/images/woman-holding-phone.webp"
                     alt="Woman Holding Phone"
                     loading="eager"
                     decoding="async"
